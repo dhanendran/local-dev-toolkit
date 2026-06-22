@@ -1,5 +1,7 @@
 # Local Dev Toolkit
 
+![Local Dev Toolkit — disk cleanup and debug tools, built right into Local](.github/featured.png)
+
 A [Local](https://localwp.com/) (LocalWP) add-on with disk cleanup and debug tools for the site you're working on — clear transients/caches/revisions, see a disk-usage breakdown, toggle `WP_DEBUG`, install Query Monitor, and tail `debug.log`, all per site.
 
 Everything runs against the currently selected Local site via WP-CLI, so there's nothing to configure.
