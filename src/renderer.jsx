@@ -1,4 +1,4 @@
-import Boilerplate from './Boilerplate';
+import DevToolkit from './DevToolkit';
 import fs from 'fs-extra';
 import path from 'path';
 
@@ -9,16 +9,15 @@ export default function (context) {
 	const { React, hooks } = context;
 
 	/*
-	 * The `path` is relative to the context of this hook, which is the currently viewed site
-	 *
-	 * The full path would look something like `/main/site-info/:siteID/<below-path-var>`
+	 * Adds a "Dev Toolkit" item to the per-site Tools menu. The `path` is
+	 * relative to the currently viewed site, e.g. `/main/site-info/:siteID/<path>`.
 	 */
 	hooks.addFilter('siteInfoToolsItem', (menu) => [
 		...menu,
 		{
-			menuItem: 'Counter',
+			menuItem: 'Dev Toolkit',
 			path: `/${addonID}`,
-			render: (props) => <Boilerplate {...props} />,
+			render: (props) => <DevToolkit {...props} />,
 		},
 	]);
 }
