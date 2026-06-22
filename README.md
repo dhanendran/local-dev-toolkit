@@ -1,59 +1,73 @@
-# Local Boilerplate Add-on
+# Local Dev Toolkit
 
-https://build.localwp.com/
+A [Local](https://localwp.com/) (LocalWP) add-on with disk cleanup and debug tools for the site you're working on — clear transients/caches/revisions, see a disk-usage breakdown, toggle `WP_DEBUG`, install Query Monitor, and tail `debug.log`, all per site.
 
-## Get Started with the Local Add-on Generator
+Everything runs against the currently selected Local site via WP-CLI, so there's nothing to configure.
 
-Get up and running with your new add-on quickly and easily with the [Local Add-on Generator](https://github.com/getflywheel/create-local-addon). It is super simple to set up, and can help you start developing your new add-on in no time!
+## Features
 
-The generator uses this boilerplate add-on to get you started, making setup easy and fast. The README for the generator also has more information on how to create an amazing add-on for Local, so be sure to check it out!
+Adds a **Dev Toolkit** item to a site's **Tools** menu with two tabs.
+
+### Cleanup
+
+- **Disk usage breakdown** — total site, uploads, database, cache, and `debug.log` sizes, with a refresh button.
+- **One-click tidy actions**, each reporting what it did:
+  - Clear all transients
+  - Clear expired transients
+  - Flush the object cache
+  - Delete post revisions
+  - Empty the post trash
+  - Delete spam comments
+  - Optimize the database
+
+### Debug & Logs
+
+- **Toggle debug constants** — `WP_DEBUG`, `WP_DEBUG_LOG`, `WP_DEBUG_DISPLAY`, `SCRIPT_DEBUG`, and `SAVEQUERIES`. Changes are written safely into `wp-config.php` via `wp config set` (no manual editing).
+- **Query Monitor** — see whether it's installed/active and install or activate it in one click.
+- **`debug.log` viewer** — tails the last 128 KB of the log, with refresh and clear.
+
+> The site must be **running** for actions that hit the database (cleanup actions, DB size, Query Monitor install). Disk sizes, debug-constant toggles, and the log viewer work whether the site is running or stopped.
 
 ## Installation
 
-### Clone
+### From a release
 
-Clone the repository into the following directory depending on your platform:
+Clone (or copy) this add-on into Local's add-ons directory for your platform:
 
--   macOS: `~/Library/Application Support/Local/addons`
--   Windows: `C:\Users\username\AppData\Roaming\Local\addons`
--   Debian Linux: `~/.config/Local/addons`
+- macOS: `~/Library/Application Support/Local/addons`
+- Windows: `C:\Users\<username>\AppData\Roaming\Local\addons`
+- Linux: `~/.config/Local/addons`
 
-*You can replace 'Local' with 'Local Beta' if you want to create the add-on for Local Beta.*
+Then install dependencies and build:
 
-### Install Add-on Dependencies
+```bash
+yarn install
+yarn build
+```
 
-`yarn install`
+Restart Local and enable the add-on if prompted.
 
-### Add Add-on to Local
+### For development
 
-1. Clone repo directly into the add-ons folder (paths described above)
-2. `yarn install` (install dependencies)
-2. `yarn build`
-3. Open Local and enable add-on
+```bash
+git clone git@github.com:dhanendran/local-dev-toolkit.git
+cd local-dev-toolkit
+yarn install
+yarn build        # or: yarn watch
+```
 
-## Development
+Symlink (or clone) the folder into the add-ons directory above so Local can load it, then restart Local.
 
-### External Libraries
+## How it works
 
-- @getflywheel/local provides type definitions for Local's Add-on API.
-	- Node Module: https://www.npmjs.com/package/@getflywheel/local-components
-	- GitHub Repo: https://github.com/getflywheel/local-components
-
-- @getflywheel/local-components provides reusable React components to use in your Local add-on.
-	- Node Module: https://www.npmjs.com/package/@getflywheel/local
-	- GitHub Repo: https://github.com/getflywheel/local-addon-api
-	- Style Guide: https://getflywheel.github.io/local-components
-
-### Folder Structure
-
-All files in `/src` will be transpiled to `/lib` using [TypeScript](https://www.typescriptlang.org/). Anything in `/lib` will be overwritten.
-
-### Development Workflow
-
-If you are looking for help getting started, you can consult [the documentation for the add-on generator](https://github.com/getflywheel/create-local-addon#next-steps).
-
-You can consult the [Local add-on API](https://getflywheel.github.io/local-addon-api), which provides a wide range of values and functions for developing your add-on.
+- `src/renderer.jsx` registers the **Dev Toolkit** item on the per-site Tools menu and renders the React panel (`src/DevToolkit.jsx`).
+- `src/main.ts` runs in Local's main process and exposes IPC handlers (`ldt:*`) that call `cradle.wpCli.run(site, …)` for WP-CLI work and read the site's files for disk usage and the log.
+- All of `/src` is transpiled to `/lib` by TypeScript. Anything in `/lib` is generated and git-ignored.
 
 ## License
 
 MIT
+
+---
+
+Built by [Dhanendran Rajagopal](https://dhanendranrajagopal.me) · [D9 Labs](https://d9labs.io)
